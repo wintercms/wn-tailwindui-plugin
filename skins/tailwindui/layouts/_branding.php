@@ -10,13 +10,15 @@ $getVariations = function ($colorString) {
     return Cache::remember("backend.brand.color.variations.{$colorString}", now()->addMonths(1), function () use ($colorString) {
         $color = new Color($colorString);
         $luminance = $color->getHsl()['L'] * 100;
+        // darken() and lighten() take an int; passing the fractional amounts directly truncated them anyway, but
+        // implicit float to int conversion is deprecated (PHP 8.1+)
         return [
-            'dark' => $color->darken(($luminance / 4)),
-            'darker' => $color->darken(($luminance / 4) * 2),
-            'darkest' => $color->darken(($luminance / 4) * 3),
-            'light' => $color->lighten((100 - $luminance) / 4),
-            'lighter' => $color->lighten((100 - $luminance) / 4 * 2),
-            'lightest' => $color->lighten((100 - $luminance) / 4 * 3),
+            'dark' => $color->darken((int) ($luminance / 4)),
+            'darker' => $color->darken((int) (($luminance / 4) * 2)),
+            'darkest' => $color->darken((int) (($luminance / 4) * 3)),
+            'light' => $color->lighten((int) ((100 - $luminance) / 4)),
+            'lighter' => $color->lighten((int) ((100 - $luminance) / 4 * 2)),
+            'lightest' => $color->lighten((int) ((100 - $luminance) / 4 * 3)),
         ];
     });
 };
