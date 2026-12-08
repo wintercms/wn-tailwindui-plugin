@@ -1293,6 +1293,64 @@
         background: var(--drk-border-color);
     }
 
+    /* Jodit richtext editor: most of it follows the --jd-* colours set on
+       html.dark at the end of this file. These are the colours that core's
+       richeditor.less and Jodit set directly. */
+    .field-richeditor .jodit-toolbar__box:not(:empty) {
+        border-bottom-color: var(--drk-border-color);
+    }
+
+    .field-richeditor .jodit-wysiwyg {
+        color: var(--drk-color);
+    }
+
+    .jodit-popup .jodit-ui-form .jodit-ui-input__label,
+    .jodit-popup .jodit-ui-form .jodit-ui-select__label {
+        color: var(--drk-color-muted);
+    }
+
+    .jodit-popup .jodit-ui-form .jodit-ui-checkbox__label {
+        color: var(--drk-color);
+    }
+
+    .jodit-ui-button_variant_default,
+    .jodit-ui-button_variant_secondary,
+    .jodit-popup .jodit-ui-form .jodit-ui-button_variant_primary {
+        background: var(--drk-bg-color-btn);
+        border: 1px solid var(--drk-border-color);
+        color: var(--drk-color);
+    }
+
+    .jodit-ui-button_variant_default:hover:not([disabled]),
+    .jodit-ui-button_variant_secondary:hover:not([disabled]),
+    .jodit-popup .jodit-ui-form .jodit-ui-button_variant_primary:hover:not([disabled]) {
+        background: var(--drk-bg-color-hover);
+        color: #fff;
+    }
+
+    .jodit-ui-input__input[disabled],
+    .jodit-ui-select__input[disabled],
+    .jodit-ui-text-area__input[disabled] {
+        background-color: var(--drk-bg-color-a);
+    }
+
+    /* Dropdowns of commands that plugins register with the Froala API */
+    .jodit-popup .fr-dropdown-menu .fr-command {
+        color: var(--drk-color);
+    }
+
+    .jodit-popup .fr-dropdown-menu .fr-command:hover,
+    .jodit-popup .fr-dropdown-menu .fr-command:focus {
+        background: var(--drk-bg-color-btn);
+    }
+
+    /* Snippet, video and audio blocks in the editor content */
+    .control-richeditor figure[data-ui-block] {
+        background: var(--drk-bg-color-c);
+        border-color: var(--drk-border-color);
+        color: var(--drk-color);
+    }
+
     /* control-popover */
     div.control-popover > div {
         background: var(--drk-bg-color-c);
@@ -2161,4 +2219,31 @@
     label.custom-switch > .slide-button {
         background-color: #f0f5f8;
     }
+}
+
+/* Jodit's colours, which it declares on :root. html.dark outranks :root
+   whichever stylesheet loads last. Popups are attached to <body>, so they
+   pick these up too. */
+html.dark {
+    --jd-color-white: var(--drk-bg-color-c);
+    --jd-color-background-default: var(--drk-bg-color-c);
+    --jd-color-panel: var(--drk-bg-color-c);
+    --jd-color-background-light-gray: var(--drk-bg-color-b);
+    --jd-color-background-gray: var(--drk-bg-color-btn);
+    --jd-color-background-gray-hover: var(--drk-bg-color-hover);
+    --jd-color-dark: var(--drk-color);
+    --jd-color-text: var(--drk-color);
+    --jd-color-text-icons: var(--drk-color);
+    --jd-color-icon: var(--drk-color);
+    --jd-color-gray: var(--drk-border-color);
+    --jd-color-border: var(--drk-border-color);
+    --jd-color-gray-dark: var(--drk-color-muted);
+    --jd-color-label: var(--drk-color-muted);
+    --jd-color-placeholder: var(--drk-color-muted);
+    --jd-color-button-background-hover: var(--drk-bg-color-btn);
+    --jd-color-background-button-hover: var(--drk-bg-color-btn);
+    --jd-color-button-background-hover-opacity40: rgba(255, 255, 255, .06);
+    --jd-color-button-background-hover-opacity60: rgba(255, 255, 255, .1);
+    --jd-color-background-selection: var(--drk-bg-color-selection);
+    --jd-color-text-selection: #fff;
 }
