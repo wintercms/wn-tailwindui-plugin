@@ -1297,6 +1297,7 @@
        html.dark at the end of this file. These are the colours that core's
        richeditor.less and Jodit set directly. */
     .field-richeditor .jodit-toolbar__box:not(:empty) {
+        background: var(--drk-bg-color-c);
         border-bottom-color: var(--drk-border-color);
     }
 
@@ -1305,17 +1306,21 @@
     }
 
     .jodit-popup .jodit-ui-form .jodit-ui-input__label,
-    .jodit-popup .jodit-ui-form .jodit-ui-select__label {
+    .jodit-popup .jodit-ui-form .jodit-ui-select__label,
+    .jodit-dialog .jodit-ui-form .jodit-ui-input__label,
+    .jodit-dialog .jodit-ui-form .jodit-ui-select__label {
         color: var(--drk-color-muted);
     }
 
-    .jodit-popup .jodit-ui-form .jodit-ui-checkbox__label {
+    .jodit-popup .jodit-ui-form .jodit-ui-checkbox__label,
+    .jodit-dialog .jodit-ui-form .jodit-ui-checkbox__label {
         color: var(--drk-color);
     }
 
     .jodit-ui-button_variant_default,
     .jodit-ui-button_variant_secondary,
-    .jodit-popup .jodit-ui-form .jodit-ui-button_variant_primary {
+    .jodit-popup .jodit-ui-form .jodit-ui-button_variant_primary,
+    .jodit-dialog .jodit-dialog__footer .jodit-ui-button_variant_primary {
         background: var(--drk-bg-color-btn);
         border: 1px solid var(--drk-border-color);
         color: var(--drk-color);
@@ -1323,9 +1328,21 @@
 
     .jodit-ui-button_variant_default:hover:not([disabled]),
     .jodit-ui-button_variant_secondary:hover:not([disabled]),
-    .jodit-popup .jodit-ui-form .jodit-ui-button_variant_primary:hover:not([disabled]) {
+    .jodit-popup .jodit-ui-form .jodit-ui-button_variant_primary:hover:not([disabled]),
+    .jodit-dialog .jodit-dialog__footer .jodit-ui-button_variant_primary:hover:not([disabled]) {
         background: var(--drk-bg-color-hover);
         color: #fff;
+    }
+
+    /* Dialogs, such as the one that sets the first number of a list */
+    .jodit-dialog__panel {
+        box-shadow: var(--drk-box-shadow);
+    }
+
+    /* The half of a list button under the pointer */
+    .jodit-toolbar-button_ol,
+    .jodit-toolbar-button_ul {
+        --richeditor-split-hover: rgba(255, 255, 255, .08);
     }
 
     .jodit-ui-input__input[disabled],
@@ -2246,4 +2263,5 @@ html.dark {
     --jd-color-button-background-hover-opacity60: rgba(255, 255, 255, .1);
     --jd-color-background-selection: var(--drk-bg-color-selection);
     --jd-color-text-selection: #fff;
+    --jd-popup-box-shadow: var(--drk-box-shadow);
 }
