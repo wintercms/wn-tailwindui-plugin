@@ -21,3 +21,7 @@
     - "The dark fancy-layout header, tabs and breadcrumb now derive from the configured brand colour instead of a fixed teal."
     - "Consolidated the dark-mode palette: one accent colour for links, active states and focus, one selection colour, and neutral headings in place of the previous assortment of one-off colours."
     - "Fixed broken logos after the Winter 1.2.15 brand refresh, and the dark-mode logos and empty-editor watermark."
+1.2.1:
+    - "Styled the Jodit rich editor in dark mode."
+    - "Fixed the brand colour variations by passing whole numbers to darken() and lighten()."
+    - "Allow composer/installers ^2.4, which fixes the GHSA-cq4x-wmwc-7frq path traversal advisory that makes Composer block the 1.x versions."
